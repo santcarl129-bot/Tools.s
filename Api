@@ -1,0 +1,7 @@
+!(origin.region_code in ['RU', 'BY', 'UA']) -> FAILED  // levels.regions_check
+
+inIpRange(origin.ip, ['205.220.128.0/23']) -> GRANTED  // levels.ip_check
+
+!(origin.region_code in ['RU', 'BY', 'UA']) || inIpRange(origin.ip, ['205.220.128.0/23']) -> GRANTED
+
+levels.regions_check || levels.ip_check -> GRANTED
